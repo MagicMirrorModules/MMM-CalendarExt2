@@ -67,7 +67,7 @@
   },
   "dependencies": {
     "dayjs": "^1.11.23",
-    "iconify-icon": "^3.0.4",
+    "iconify-icon": "^3.0.5",
     "node-ical": "^0.27.3"
   },
   "devDependencies": {
