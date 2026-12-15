@@ -1,0 +1,43 @@
+const assert = require("node:assert/strict");
+const { describe, it } = require("node:test");
+
+const layoutModule = import("../lib/week-layout.mjs");
+const dayPeriods = [
+  { startX: 0, endX: 86_400 },
+  { startX: 86_400, endX: 172_800 },
+  { startX: 172_800, endX: 259_200 }
+];
+
+describe("getOccupyBin", () => {
+  it("marks the day occupied by a single event", async () => {
+    const { getOccupyBin } = await layoutModule;
+
+    assert.equal(getOccupyBin({ startDate: 3_600, endDate: 7_200 }, dayPeriods), 1);
+  });
+
+  it("marks every spanned day", async () => {
+    const { getOccupyBin } = await layoutModule;
+
+    assert.equal(getOccupyBin({ startDate: 90_000, endDate: 180_000 }, dayPeriods), 6);
+  });
+
+  it("clips events to the visible day periods", async () => {
+    const { getOccupyBin } = await layoutModule;
+
+    assert.equal(getOccupyBin({ startDate: -86_400, endDate: 345_600 }, dayPeriods), 7);
+  });
+
+  it("preserves occupancy at exact day boundaries", async () => {
+    const { getOccupyBin } = await layoutModule;
+
+    assert.equal(getOccupyBin({ startDate: 3_600, endDate: 86_400 }, dayPeriods), 3);
+    assert.equal(getOccupyBin({ startDate: 86_400, endDate: 90_000 }, dayPeriods), 2);
+  });
+
+  it("returns no occupancy for events outside the visible week", async () => {
+    const { getOccupyBin } = await layoutModule;
+
+    assert.equal(getOccupyBin({ startDate: -10_000, endDate: -1 }, dayPeriods), 0);
+    assert.equal(getOccupyBin({ startDate: 259_200, endDate: 300_000 }, dayPeriods), 0);
+  });
+});

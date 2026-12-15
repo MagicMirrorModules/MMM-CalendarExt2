@@ -1,6 +1,7 @@
 import { CalendarEvent } from "./CALEXT2_Event.js";
 import { CellSlot } from "./CALEXT2_CellSlot.js";
 import { Slot } from "./CALEXT2_Slot.js";
+import { getOccupyBin } from "./lib/week-layout.mjs";
 
 const dayjs = globalThis.dayjs;
 
@@ -73,28 +74,6 @@ export class WeekSlot extends Slot {
 
     const fcs = this.contentDom.querySelectorAll(".cellSlot");
     const positions = [...fcs].map((dom) => dom.getBoundingClientRect());
-
-    const getOccupyBin = (event, dayPeriods) => {
-      const dayEnd = dayPeriods[dayPeriods.length - 1].endX;
-      const dayStart = dayPeriods[0].startX;
-      const eventStart = event.startDate;
-      const eventEnd = event.endDate;
-      const stX = eventStart < dayStart ? dayStart : eventStart;
-      const etX = eventEnd > dayEnd ? dayEnd : eventEnd;
-      let ob = 0;
-      for (let i = 0; i < dayPeriods.length; i++) {
-        const periodStart = dayPeriods[i].startX;
-        const periodEnd = dayPeriods[i].endX;
-        if (
-          (stX >= periodStart && stX < periodEnd) ||
-          (etX >= periodStart && etX < periodEnd) ||
-          (stX <= periodStart && etX >= periodEnd)
-        ) {
-          ob += 2 ** i;
-        }
-      }
-      return ob;
-    };
 
     const dayPeriods = this.getDayPeriods();
     const { timelineDom } = this;
