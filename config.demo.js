@@ -1,5 +1,6 @@
 const config =
   {
+    address: "0.0.0.0",
     logLevel: ["INFO", "LOG", "WARN", "ERROR", "DEBUG"],
     modules: [
       {
