@@ -9,7 +9,7 @@ dayjs.extend(timezone);
 dayjs.extend(isBetween);
 
 const NodeHelper = require("node_helper");
-const {parseAndExpandEvents} = require("./lib/ical-utils");
+const { parseAndExpandEvents } = require("./lib/ical-utils");
 const CalendarFetcher = require("./lib/calendar-fetcher");
 
 module.exports = NodeHelper.create({
@@ -59,7 +59,7 @@ module.exports = NodeHelper.create({
 
     // Create fetcher if it doesn't exist
     if (!this.calendarFetchers[key]) {
-      let {url} = calendar;
+      let { url } = calendar;
       url = url.replace("webcal://", "http://");
 
       // Prepare auth object

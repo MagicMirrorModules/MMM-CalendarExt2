@@ -1,4 +1,4 @@
-import {ViewPeriod} from "./CALEXT2_ViewPeriod.js";
+import { ViewPeriod } from "./CALEXT2_ViewPeriod.js";
 
 const dayjs = globalThis.dayjs;
 const SlotDateHelpers = globalThis.SlotDateHelpers;

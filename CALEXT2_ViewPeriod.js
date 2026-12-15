@@ -1,4 +1,4 @@
-import {View} from "./CALEXT2_View.js";
+import { View } from "./CALEXT2_View.js";
 
 export class ViewPeriod extends View {
   makeSlotDomClass (slot) {

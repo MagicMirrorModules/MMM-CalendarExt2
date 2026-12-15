@@ -1,4 +1,4 @@
-import {View} from "./CALEXT2_View.js";
+import { View } from "./CALEXT2_View.js";
 
 const dayjs = globalThis.dayjs;
 

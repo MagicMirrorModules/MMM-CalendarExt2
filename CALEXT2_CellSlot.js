@@ -1,4 +1,4 @@
-import {Slot} from "./CALEXT2_Slot.js";
+import { Slot } from "./CALEXT2_Slot.js";
 
 export class CellSlot extends Slot {
   constructor (view, period, daySeq = 0, weekSeq = 0) {

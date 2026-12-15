@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
-const {parseAndExpandEvents} = require("../lib/ical-utils");
+const { parseAndExpandEvents } = require("../lib/ical-utils");
 
 const joinIcs = (...lines) => `${lines.join("\n")}\n`;
 

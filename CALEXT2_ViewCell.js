@@ -1,5 +1,5 @@
-import {View} from "./CALEXT2_View.js";
-import {WeekSlot} from "./CALEXT2_WeekSlot.js";
+import { View } from "./CALEXT2_View.js";
+import { WeekSlot } from "./CALEXT2_WeekSlot.js";
 
 const dayjs = globalThis.dayjs;
 const SlotDateHelpers = globalThis.SlotDateHelpers;
@@ -22,7 +22,7 @@ export class ViewCell extends View {
   }
 
   getSlotPeriods () {
-    const {showWeekends, weekStart} = this.config;
+    const { showWeekends, weekStart } = this.config;
     // Offset of first workday from weekStart (Mon is always the first workday):
     // weekStart=1 (Mon): Mon = offset 0; weekStart=0 (Sun): Mon = offset 1
     const firstWorkDayOffset = weekStart === 0 ? 1 : 0;
@@ -51,7 +51,7 @@ export class ViewCell extends View {
   }
 
   getSubSlotPeriods (start) {
-    const {showWeekends, weekStart} = this.config;
+    const { showWeekends, weekStart } = this.config;
     const firstWorkDayOffset = weekStart === 0 ? 1 : 0;
     const days = showWeekends ? 7 : 5;
     const periods = [];

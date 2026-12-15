@@ -47,7 +47,7 @@ export class CalendarEvent {
   }
 
   makeEventDom () {
-    const {locale} = this;
+    const { locale } = this;
     const now = locale ? dayjs().locale(locale) : dayjs();
 
     const isEventMultiSlots = (event, mESX, mEEX, mSSX, mSEX) => {
@@ -197,7 +197,7 @@ export class CalendarEvent {
   }
 
   createEventTime () {
-    const {locale} = this;
+    const { locale } = this;
     const event = this.data;
     const makeEventTime = (innerHTML, classNameString) => {
       const div = document.createElement("div");

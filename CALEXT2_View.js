@@ -1,4 +1,4 @@
-import {Slot} from "./CALEXT2_Slot.js";
+import { Slot } from "./CALEXT2_Slot.js";
 
 const Log = globalThis.Log;
 const dayjs = globalThis.dayjs;
@@ -34,7 +34,7 @@ export class View {
     const hasIconMap = this.config.iconMap && Object.keys(this.config.iconMap).length > 0;
     if (typeof this.config.transform === "function" || hasIconMap) {
       return events.map((e) => {
-        let event = {...e};
+        let event = { ...e };
         if (typeof this.config.transform === "function") {
           event = this.config.transform(event);
         }
@@ -83,7 +83,7 @@ export class View {
   }
 
   filterEvents (events) {
-    const {calendars} = this;
+    const { calendars } = this;
     const calendarFilter =
       Array.isArray(calendars) && calendars.length > 0
         ? (e) => calendars.indexOf(e.calendarName) >= 0
@@ -120,7 +120,7 @@ export class View {
 
   drawDom () {
     const container = View.getRegionDom(this.config.position);
-    const {children} = container;
+    const { children } = container;
     const order = this.config.positionOrder;
     if (order === -1) {
       container.appendChild(this.moduleDom);
@@ -296,7 +296,7 @@ export class View {
   }
 
   getStartDay () {
-    const {fromNow} = this.config;
+    const { fromNow } = this.config;
     let now = dayjs();
     if (this.locale) now = now.locale(this.locale);
     return now.add(fromNow, this.slotUnit).startOf("day");

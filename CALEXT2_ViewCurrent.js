@@ -1,4 +1,4 @@
-import {ViewAgenda} from "./CALEXT2_ViewAgenda.js";
+import { ViewAgenda } from "./CALEXT2_ViewAgenda.js";
 
 const dayjs = globalThis.dayjs;
 

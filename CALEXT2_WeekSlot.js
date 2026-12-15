@@ -1,6 +1,6 @@
-import {CalendarEvent} from "./CALEXT2_Event.js";
-import {CellSlot} from "./CALEXT2_CellSlot.js";
-import {Slot} from "./CALEXT2_Slot.js";
+import { CalendarEvent } from "./CALEXT2_Event.js";
+import { CellSlot } from "./CALEXT2_CellSlot.js";
+import { Slot } from "./CALEXT2_Slot.js";
 
 const dayjs = globalThis.dayjs;
 
@@ -97,7 +97,7 @@ export class WeekSlot extends Slot {
     };
 
     const dayPeriods = this.getDayPeriods();
-    const {timelineDom} = this;
+    const { timelineDom } = this;
     const timelines = [];
     let tlDom;
     for (let j = 0; j < this.events.length; j++) {

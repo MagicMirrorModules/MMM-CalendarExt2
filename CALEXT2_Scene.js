@@ -1,4 +1,4 @@
-import {makeView} from "./CALEXT2_ViewFactory.mjs";
+import { makeView } from "./CALEXT2_ViewFactory.mjs";
 
 export class Scene {
   constructor (uid, cfgs) {

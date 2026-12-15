@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const {describe, it, mock} = require("node:test");
+const { describe, it, mock } = require("node:test");
 const Module = require("module");
 
 // ---------------------------------------------------------------------------
@@ -19,7 +19,7 @@ const loggerMock = {
 const originalLoad = Module._load.bind(Module);
 Module._load = (request, parent, isMain) => {
   if (request === "logger") return loggerMock;
-  if (request === "node_helper") return {create: (obj) => obj};
+  if (request === "node_helper") return { create: (obj) => obj };
   return originalLoad(request, parent, isMain);
 };
 /* eslint-enable no-underscore-dangle */
@@ -89,12 +89,11 @@ const makeCtx = () => {
   const sendSocketNotification = mock.fn();
   const ctx = {
     ...helperMethods,
-    config: {deduplicateEventsOn: []},
+    config: { deduplicateEventsOn: [] },
     calendarEvents: {},
     sendSocketNotification
   };
-  return {ctx,
-    sendSocketNotification};
+  return { ctx, sendSocketNotification };
 };
 
 // ---------------------------------------------------------------------------
@@ -103,7 +102,7 @@ const makeCtx = () => {
 
 describe("node_helper – parser() event filtering", () => {
   it("includes all events when no filter is set", () => {
-    const {ctx, sendSocketNotification} = makeCtx();
+    const { ctx, sendSocketNotification } = makeCtx();
     ctx.parser(makeCalendar(), ICS_TWO_EVENTS);
 
     assert.equal(sendSocketNotification.mock.calls.length, 1);
@@ -113,11 +112,11 @@ describe("node_helper – parser() event filtering", () => {
   });
 
   it("only includes events matching the filter", () => {
-    const {ctx, sendSocketNotification} = makeCtx();
+    const { ctx, sendSocketNotification } = makeCtx();
     const calendar = makeCalendar({
       // Mirrors what MMM-CalendarExt2.js#initBasicObjects produces when the
       // user writes:  filter: (event) => event.title === "Keep"
-      filter: JSON.stringify({filter: "function(event) { return event.title === 'Keep'; }"})
+      filter: JSON.stringify({ filter: "function(event) { return event.title === 'Keep'; }" })
     });
 
     ctx.parser(calendar, ICS_TWO_EVENTS);
@@ -128,9 +127,9 @@ describe("node_helper – parser() event filtering", () => {
   });
 
   it("excludes all events when filter always returns false", () => {
-    const {ctx, sendSocketNotification} = makeCtx();
+    const { ctx, sendSocketNotification } = makeCtx();
     const calendar = makeCalendar({
-      filter: JSON.stringify({filter: "function() { return false; }"})
+      filter: JSON.stringify({ filter: "function() { return false; }" })
     });
 
     ctx.parser(calendar, ICS_TWO_EVENTS);
@@ -140,9 +139,9 @@ describe("node_helper – parser() event filtering", () => {
   });
 
   it("works with arrow function filters (the common user format)", () => {
-    const {ctx, sendSocketNotification} = makeCtx();
+    const { ctx, sendSocketNotification } = makeCtx();
     const calendar = makeCalendar({
-      filter: JSON.stringify({filter: "(event) => event.title === 'Keep'"})
+      filter: JSON.stringify({ filter: "(event) => event.title === 'Keep'" })
     });
 
     ctx.parser(calendar, ICS_TWO_EVENTS);
@@ -153,15 +152,15 @@ describe("node_helper – parser() event filtering", () => {
   });
 
   it("respects maxItems after filtering", () => {
-    const {ctx, sendSocketNotification} = makeCtx();
-    ctx.parser(makeCalendar({maxItems: 1}), ICS_TWO_EVENTS);
+    const { ctx, sendSocketNotification } = makeCtx();
+    ctx.parser(makeCalendar({ maxItems: 1 }), ICS_TWO_EVENTS);
 
     const [, events] = sendSocketNotification.mock.calls[0].arguments;
     assert.equal(events.length, 1);
   });
 
   it("normalizes missing event summaries to an empty title", () => {
-    const {ctx, sendSocketNotification} = makeCtx();
+    const { ctx, sendSocketNotification } = makeCtx();
 
     ctx.parser(makeCalendar(), ICS_EVENT_WITHOUT_SUMMARY);
 

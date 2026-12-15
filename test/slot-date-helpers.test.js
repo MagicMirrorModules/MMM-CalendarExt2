@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
-const {describe, it} = require("node:test");
+const { describe, it } = require("node:test");
 
-const {getSlotDateInfo} = require("../lib/slot-date-helpers");
+const { getSlotDateInfo } = require("../lib/slot-date-helpers");
 
 // ---------------------------------------------------------------------------
 // Fixed reference dates (all deterministic via nowOverride)
@@ -39,7 +39,7 @@ describe("getSlotDateInfo – weekday", () => {
 
   for (const [date, expected, label] of pairs) {
     it(`${label} → weekday ${expected}`, () => {
-      const {weekday} = getSlotDateInfo(date, null, sat);
+      const { weekday } = getSlotDateInfo(date, null, sat);
       assert.equal(weekday, expected);
     });
   }

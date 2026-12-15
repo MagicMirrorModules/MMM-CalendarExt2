@@ -1,4 +1,4 @@
-import {CalendarEvent} from "./CALEXT2_Event.js";
+import { CalendarEvent } from "./CALEXT2_Event.js";
 
 const dayjs = globalThis.dayjs;
 
@@ -82,7 +82,7 @@ export class Slot {
 
   assignEvents (events) {
     for (let i = 0; i < events.length; i++) {
-      const event = {...events[i]};
+      const event = { ...events[i] };
       const eS = this.locale ? dayjs.unix(event.startDate).locale(this.locale) : dayjs.unix(event.startDate);
       const eE = this.locale ? dayjs.unix(event.endDate).locale(this.locale) : dayjs.unix(event.endDate);
       if (eE.isSameOrBefore(this.start) || eS.isSameOrAfter(this.end)) {

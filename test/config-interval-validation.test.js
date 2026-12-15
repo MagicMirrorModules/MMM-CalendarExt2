@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const {after, describe, it} = require("node:test");
+const { after, describe, it } = require("node:test");
 
 let moduleDefinition;
 const hasOriginalModule = Object.hasOwn(globalThis, "Module");
@@ -39,7 +39,7 @@ const createModule = (config = {}) => Object.assign(Object.create(moduleDefiniti
 const testInvalidModuleInterval = (name) => {
   it(`logs and defaults string ${name}`, () => {
     errorMessages.length = 0;
-    const instance = createModule({[name]: "1000*60"});
+    const instance = createModule({ [name]: "1000*60" });
     instance.initConfig();
 
     assert.equal(instance.config[name], moduleDefinition.defaults[name]);
@@ -99,7 +99,7 @@ describe("config interval validation", () => {
 
   it("defaults update intervals below one second", () => {
     errorMessages.length = 0;
-    const instance = createModule({updateInterval: 999});
+    const instance = createModule({ updateInterval: 999 });
     instance.initConfig();
 
     assert.equal(instance.config.updateInterval, moduleDefinition.defaults.updateInterval);

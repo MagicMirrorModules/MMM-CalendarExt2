@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const {afterEach, beforeEach, describe, it, mock} = require("node:test");
+const { afterEach, beforeEach, describe, it, mock } = require("node:test");
 const Module = require("module");
 
 // ---------------------------------------------------------------------------
@@ -53,9 +53,7 @@ const makeFetcher = (overrides = {}) => {
     }
   );
 
-  return {instance,
-    onSuccess,
-    onError};
+  return { instance, onSuccess, onError };
 };
 
 /**
@@ -75,7 +73,7 @@ const makeResponse = (status, statusText = "Error", retryAfter = null) => ({
 
 describe("CalendarFetcher.handleHttpError", () => {
   it("401 → uses authFailureCooldown and sets suspendUntil", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const before = Date.now();
     const result = instance.handleHttpError(makeResponse(401, "Unauthorized"));
 
@@ -86,7 +84,7 @@ describe("CalendarFetcher.handleHttpError", () => {
   });
 
   it("403 → uses authFailureCooldown", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const result = instance.handleHttpError(makeResponse(403, "Forbidden"));
 
     assert.ok(result.error instanceof Error);
@@ -95,7 +93,7 @@ describe("CalendarFetcher.handleHttpError", () => {
   });
 
   it("429 without Retry-After → uses rateLimitCooldown", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const result = instance.handleHttpError(makeResponse(429, "Too Many Requests"));
 
     assert.equal(result.delay, Math.max(900_000, 60_000));
@@ -103,14 +101,14 @@ describe("CalendarFetcher.handleHttpError", () => {
   });
 
   it("429 with Retry-After as seconds number → uses that duration", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const result = instance.handleHttpError(makeResponse(429, "Too Many Requests", "120"));
 
     assert.equal(result.delay, Math.max(120_000, 60_000));
   });
 
   it("429 with Retry-After as future date string → computes remaining ms", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const futureDate = new Date(Date.now() + 300_000).toUTCString(); // 5 min
     const result = instance.handleHttpError(makeResponse(429, "Too Many Requests", futureDate));
 
@@ -120,7 +118,7 @@ describe("CalendarFetcher.handleHttpError", () => {
   });
 
   it("429 with Retry-After as past date → falls back to rateLimitCooldown (max 0 guard)", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const pastDate = new Date(Date.now() - 60_000).toUTCString();
     const result = instance.handleHttpError(makeResponse(429, "Too Many Requests", pastDate));
 
@@ -129,7 +127,7 @@ describe("CalendarFetcher.handleHttpError", () => {
   });
 
   it("404 → uses clientErrorCooldown", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const result = instance.handleHttpError(makeResponse(404, "Not Found"));
 
     assert.equal(result.delay, Math.max(3_600_000, 60_000));
@@ -137,14 +135,14 @@ describe("CalendarFetcher.handleHttpError", () => {
   });
 
   it("408 → uses clientErrorCooldown", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const result = instance.handleHttpError(makeResponse(408, "Request Timeout"));
 
     assert.equal(result.delay, 3_600_000);
   });
 
   it("500 → no suspend, delay = reloadInterval", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const result = instance.handleHttpError(makeResponse(500, "Internal Server Error"));
 
     assert.equal(instance.suspendUntil, null);
@@ -152,7 +150,7 @@ describe("CalendarFetcher.handleHttpError", () => {
   });
 
   it("503 → no suspend, delay = reloadInterval", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const result = instance.handleHttpError(makeResponse(503, "Service Unavailable"));
 
     assert.equal(instance.suspendUntil, null);
@@ -160,7 +158,7 @@ describe("CalendarFetcher.handleHttpError", () => {
   });
 
   it("unexpected status (302) → no suspend, delay = reloadInterval", () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
     const result = instance.handleHttpError(makeResponse(302, "Found"));
 
     assert.equal(instance.suspendUntil, null);
@@ -187,7 +185,7 @@ describe("CalendarFetcher.fetch", () => {
   });
 
   it("calls onSuccess with response text on HTTP 200", async () => {
-    const {instance, onSuccess, onError} = makeFetcher();
+    const { instance, onSuccess, onError } = makeFetcher();
     instance.stop(); // prevent automatic retry timer
 
     global.fetch = mock.fn(() => ({
@@ -204,13 +202,13 @@ describe("CalendarFetcher.fetch", () => {
   });
 
   it("calls onError on HTTP 500", async () => {
-    const {instance, onSuccess, onError} = makeFetcher();
+    const { instance, onSuccess, onError } = makeFetcher();
 
     global.fetch = mock.fn(() => ({
       ok: false,
       status: 500,
       statusText: "Internal Server Error",
-      headers: {get: () => null}
+      headers: { get: () => null }
     }));
 
     await instance.fetch();
@@ -222,7 +220,7 @@ describe("CalendarFetcher.fetch", () => {
   });
 
   it("calls onError on network-level failure", async () => {
-    const {instance, onSuccess, onError} = makeFetcher();
+    const { instance, onSuccess, onError } = makeFetcher();
 
     global.fetch = mock.fn(() => {
       throw new Error("ECONNREFUSED");
@@ -237,13 +235,12 @@ describe("CalendarFetcher.fetch", () => {
   });
 
   it("skips fetch and reschedules when suspended", async () => {
-    const {instance, onSuccess, onError} = makeFetcher();
+    const { instance, onSuccess, onError } = makeFetcher();
 
     instance.suspendUntil = Date.now() + 60_000;
     instance.suspendReason = "auth error (401)";
 
-    const fetchSpy = mock.fn(() => ({ok: true,
-      text: () => ""}));
+    const fetchSpy = mock.fn(() => ({ ok: true, text: () => "" }));
     global.fetch = fetchSpy;
 
     await instance.fetch();
@@ -255,7 +252,7 @@ describe("CalendarFetcher.fetch", () => {
   });
 
   it("clears suspension after suspend period has passed", async () => {
-    const {instance, onSuccess} = makeFetcher();
+    const { instance, onSuccess } = makeFetcher();
 
     // suspend in the past
     instance.suspendUntil = Date.now() - 1;
@@ -275,18 +272,15 @@ describe("CalendarFetcher.fetch", () => {
   });
 
   it("sets basic auth header when auth method is basic", async () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
 
     let capturedHeaders;
     global.fetch = mock.fn((url, opts) => {
       capturedHeaders = opts.headers;
-      return {ok: true,
-        text: () => ""};
+      return { ok: true, text: () => "" };
     });
 
-    instance.auth = {method: "basic",
-      user: "alice",
-      pass: "s3cr3t"};
+    instance.auth = { method: "basic", user: "alice", pass: "s3cr3t" };
     await instance.fetch();
     instance.stop();
 
@@ -295,17 +289,15 @@ describe("CalendarFetcher.fetch", () => {
   });
 
   it("sets Bearer auth header when auth method is bearer", async () => {
-    const {instance} = makeFetcher();
+    const { instance } = makeFetcher();
 
     let capturedHeaders;
     global.fetch = mock.fn((url, opts) => {
       capturedHeaders = opts.headers;
-      return {ok: true,
-        text: () => ""};
+      return { ok: true, text: () => "" };
     });
 
-    instance.auth = {method: "bearer",
-      pass: "mytoken"};
+    instance.auth = { method: "bearer", pass: "mytoken" };
     await instance.fetch();
     instance.stop();
 
