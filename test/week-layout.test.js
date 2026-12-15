@@ -8,6 +8,36 @@ const dayPeriods = [
   { startX: 172_800, endX: 259_200 }
 ];
 
+describe("daily event counts", () => {
+  it("counts events occupying each day", async () => {
+    const { getDayEventCounts } = await layoutModule;
+
+    assert.deepEqual(getDayEventCounts([0b0001, 0b0110, 0b0010], 3), [1, 2, 1]);
+  });
+
+  it("counts only events in hidden rows as overflow", async () => {
+    const { getDayOverflowCounts } = await layoutModule;
+
+    assert.deepEqual(getDayOverflowCounts({
+      occupancies: [0b0001, 0b0110, 0b0010],
+      rowIndexes: [0, 1, 1],
+      dayCount: 3,
+      visibleRowCount: 1
+    }), [0, 2, 1]);
+  });
+
+  it("does not count events without a row as overflow", async () => {
+    const { getDayOverflowCounts } = await layoutModule;
+
+    assert.deepEqual(getDayOverflowCounts({
+      occupancies: [0, 0b0100],
+      rowIndexes: [null, 0],
+      dayCount: 3,
+      visibleRowCount: 0
+    }), [0, 0, 1]);
+  });
+});
+
 describe("getOccupyRows", () => {
   it("reuses rows without column collisions", async () => {
     const { getOccupyRows } = await layoutModule;

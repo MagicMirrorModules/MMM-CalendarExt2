@@ -1,4 +1,6 @@
 import {
+  getDayEventCounts,
+  getDayOverflowCounts,
   getOccupyBin,
   getOccupyRange,
   getOccupyRows
@@ -6,8 +8,6 @@ import {
 import { CalendarEvent } from "./CALEXT2_Event.js";
 import { CellSlot } from "./CALEXT2_CellSlot.js";
 import { Slot } from "./CALEXT2_Slot.js";
-
-const dayjs = globalThis.dayjs;
 
 export class WeekSlot extends Slot {
   constructor (view, period, seq = 0) {
@@ -53,7 +53,6 @@ export class WeekSlot extends Slot {
         end: c.end,
         startX: c.start.unix(),
         endX: c.end.unix(),
-        eventCount: 0,
         left: cR.left
       });
     }
@@ -82,6 +81,7 @@ export class WeekSlot extends Slot {
     const dayPeriods = this.getDayPeriods();
     const { timelineDom } = this;
     const occupancies = this.events.map((event) => getOccupyBin(event, dayPeriods));
+    const eventCounts = getDayEventCounts(occupancies, dayPeriods.length);
     const { rowMasks, rowIndexes } = getOccupyRows(occupancies);
     const timelineDoms = [];
     let tlDom;
@@ -91,16 +91,6 @@ export class WeekSlot extends Slot {
 
       if (occu > 0) {
         const { startColumn, span } = getOccupyRange(occu);
-        for (let k = 0; k < dayPeriods.length; k++) {
-          const dp = dayPeriods[k];
-          if (
-            dayjs.unix(event.startDate).isBefore(dp.end) &&
-            dayjs.unix(event.endDate).isAfter(dp.start)
-          ) {
-            dayPeriods[k].eventCount += 1;
-          }
-        }
-
         const eventDom = this.makeCellEvent(event);
         const endColumn = startColumn + span - 1;
 
@@ -141,10 +131,17 @@ export class WeekSlot extends Slot {
         tlDom[l].style.display = "none";
       }
       const td = this.contentDom.querySelectorAll(".cellSlot .slotFooter");
+      const overflowCounts = getDayOverflowCounts({
+        occupancies,
+        rowIndexes,
+        "dayCount": dayPeriods.length,
+        "visibleRowCount": shown
+      });
       for (let l = 0; l < dayPeriods.length; l++) {
-        const he = dayPeriods[l].eventCount - shown;
-        if (he > 0) {
-          td[l].innerHTML = `+ ${he}`;
+        if (overflowCounts[l] > 0) {
+          td[l].innerHTML = `+ ${overflowCounts[l]}`;
+        } else if (eventCounts[l] > 0) {
+          td[l].innerHTML = "";
         }
       }
     }
