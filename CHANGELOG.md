@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.4.2](https://github.com/MagicMirrorModules/MMM-CalendarExt2/compare/v2.4.1...v2.4.2) (2026-12-15)
+
+### Chores
+
+* add address to demo config ([4b37092](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/4b3709247b022e7b3839eaa08741e2f250a22dad))
+* **deps:** bump github/codeql-action from 4.38.2 to 4.39.5 ([d7b1f84](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/d7b1f84b2c922411e59535dbc7a6e14804cff721))
+* sort devDependencies ([5107030](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/5107030af8c45d909d2472f85431f7eca732ba38))
+* update dependencies ([d815bba](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/d815bbaaa8f9e2164ac81892ab43adf93d4c1576))
+
+### Code Refactoring
+
+* apply new linter rules to codebase ([0094300](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/009430015caff136ced3c82fccebd9c1dd47ea10))
+* derive daily event overflow counts ([e8d09c0](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/e8d09c0d066339b4516f81c3e765ec7524caf5e6))
+* extract week layout occupancy calculation ([556cc0e](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/556cc0e63935c62a20208116589526b84246205e))
+* extract week row layout calculation ([5c4a80f](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/5c4a80faf9535cf5b32e16ad581afb6e64360b31))
+* separate week event layout calculations ([c7e7192](https://github.com/MagicMirrorModules/MMM-CalendarExt2/commit/c7e719259edb382a58b4a543eddcd50d834382b6))
+
 ## [2.4.1](https://github.com/MagicMirrorModules/MMM-CalendarExt2/compare/v2.4.0...v2.4.1) (2026-10-25)
 
 ### Bug Fixes
