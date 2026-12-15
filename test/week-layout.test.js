@@ -8,6 +8,35 @@ const dayPeriods = [
   { startX: 172_800, endX: 259_200 }
 ];
 
+describe("getOccupyRows", () => {
+  it("reuses rows without column collisions", async () => {
+    const { getOccupyRows } = await layoutModule;
+
+    assert.deepEqual(getOccupyRows([0b0011, 0b0100]), {
+      rowMasks: [0b0111],
+      rowIndexes: [0, 0]
+    });
+  });
+
+  it("places colliding events into a later row", async () => {
+    const { getOccupyRows } = await layoutModule;
+
+    assert.deepEqual(getOccupyRows([0b0011, 0b0110, 0b0001]), {
+      rowMasks: [0b0011, 0b0111],
+      rowIndexes: [0, 1, 1]
+    });
+  });
+
+  it("does not consume a row for empty occupancy", async () => {
+    const { getOccupyRows } = await layoutModule;
+
+    assert.deepEqual(getOccupyRows([0, 0b0100]), {
+      rowMasks: [0b0100],
+      rowIndexes: [null, 0]
+    });
+  });
+});
+
 describe("getOccupyRange", () => {
   it("returns the first occupied column and span", async () => {
     const { getOccupyRange } = await layoutModule;
