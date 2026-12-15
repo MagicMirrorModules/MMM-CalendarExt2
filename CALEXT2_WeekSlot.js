@@ -1,7 +1,7 @@
+import { getOccupyBin, getOccupyRange } from "./lib/week-layout.mjs";
 import { CalendarEvent } from "./CALEXT2_Event.js";
 import { CellSlot } from "./CALEXT2_CellSlot.js";
 import { Slot } from "./CALEXT2_Slot.js";
-import { getOccupyBin } from "./lib/week-layout.mjs";
 
 const dayjs = globalThis.dayjs;
 
@@ -85,12 +85,7 @@ export class WeekSlot extends Slot {
 
       if (occu > 0) {
         let inserted = false;
-        const occuStr = (2 ** dayPeriods.length + occu)
-          .toString(2)
-          .slice(1)
-          .split("")
-          .reverse()
-          .join("");
+        const { startColumn, span } = getOccupyRange(occu);
         for (let k = 0; k < dayPeriods.length; k++) {
           const dp = dayPeriods[k];
           if (
@@ -102,15 +97,13 @@ export class WeekSlot extends Slot {
         }
 
         const eventDom = this.makeCellEvent(event);
-        const pos = occuStr.search("1");
-        const dayDuration = occuStr.split("1").length - 1;
-        const endPos = pos + dayDuration - 1;
+        const endColumn = startColumn + span - 1;
 
-        const left = positions[pos].left - parentPosition.left;
+        const left = positions[startColumn].left - parentPosition.left;
         const width =
-          positions[endPos].left -
-          positions[pos].left +
-          positions[endPos].width;
+          positions[endColumn].left -
+          positions[startColumn].left +
+          positions[endColumn].width;
         eventDom.style.left = `${left}px`;
         eventDom.style.width = `${width - this.slotSpaceRight}px`;
         eventDom.style.boxSizing = "border-box";

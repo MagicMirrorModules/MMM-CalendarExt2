@@ -8,6 +8,26 @@ const dayPeriods = [
   { startX: 172_800, endX: 259_200 }
 ];
 
+describe("getOccupyRange", () => {
+  it("returns the first occupied column and span", async () => {
+    const { getOccupyRange } = await layoutModule;
+
+    assert.deepEqual(getOccupyRange(0b0110), { startColumn: 1, span: 2 });
+  });
+
+  it("supports a single occupied column", async () => {
+    const { getOccupyRange } = await layoutModule;
+
+    assert.deepEqual(getOccupyRange(0b0100), { startColumn: 2, span: 1 });
+  });
+
+  it("returns null for an empty mask", async () => {
+    const { getOccupyRange } = await layoutModule;
+
+    assert.equal(getOccupyRange(0), null);
+  });
+});
+
 describe("getOccupyBin", () => {
   it("marks the day occupied by a single event", async () => {
     const { getOccupyBin } = await layoutModule;
