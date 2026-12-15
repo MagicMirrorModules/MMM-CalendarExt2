@@ -25,10 +25,7 @@ export default defineConfig([
     },
     "extends": [importX.recommended, js.configs.all, stylistic.configs.all],
     "rules": {
-      "@stylistic/array-element-newline": ["error", "consistent"],
       "@stylistic/dot-location": ["error", "property"],
-      "@stylistic/function-call-argument-newline": ["error", "consistent"],
-      "@stylistic/function-paren-newline": ["error", "consistent"],
       "@stylistic/implicit-arrow-linebreak": "off",
       "@stylistic/indent": ["error", 2],
       "@stylistic/multiline-comment-style": "off",
@@ -86,9 +83,7 @@ export default defineConfig([
     },
     "extends": [importX.recommended, js.configs.all, stylistic.configs.all],
     "rules": {
-      "@stylistic/array-element-newline": ["error", "consistent"],
       "@stylistic/indent": ["error", 2],
-      "@stylistic/object-property-newline": ["error", { "allowAllPropertiesOnSameLine": true }],
       "import-x/no-unresolved": ["error", { "ignore": ["eslint/config"] }],
       "no-magic-numbers": "off",
       "one-var": "off",
