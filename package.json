@@ -67,21 +67,21 @@
   },
   "dependencies": {
     "dayjs": "^1.11.23",
-    "iconify-icon": "^3.0.4",
-    "node-ical": "^0.27.3"
+    "iconify-icon": "^3.0.5",
+    "node-ical": "^0.27.7"
   },
   "devDependencies": {
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
-    "@eslint/json": "^2.1.1",
-    "@eslint/markdown": "^8.0.3",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "commit-and-tag-version": "^13.3.0",
-    "eslint": "^10.13.0",
-    "eslint-plugin-import-x": "^4.17.1",
-    "globals": "^17.13.0",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.10",
+    "@eslint/json": "^2.1.2",
+    "@eslint/markdown": "^9.0.0",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "commit-and-tag-version": "^13.6.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-import-x": "^4.20.2",
+    "globals": "^17.15.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
     "simple-git-hooks": "^2.14.0"
   },
   "simple-git-hooks": {
