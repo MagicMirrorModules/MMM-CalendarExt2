@@ -79,7 +79,7 @@
     "commit-and-tag-version": "^13.6.0",
     "eslint": "^10.17.0",
     "eslint-plugin-import-x": "^4.20.2",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "simple-git-hooks": "^2.14.0"
